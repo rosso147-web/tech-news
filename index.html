@@ -21,7 +21,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-seri
 .hero .rings::before,.hero .rings::after{content:"";position:absolute;border-radius:50%;border:1.5px solid var(--teal)}
 .hero .rings::before{inset:56px}.hero .rings::after{inset:112px}
 .hero .inner{position:relative;max-width:880px;margin:0 auto}
-.hero h1{font-weight:200;font-size:clamp(44px,9vw,76px);letter-spacing:.01em;line-height:1.08;max-width:340px;color:transparent;background:linear-gradient(90deg,#fff 0 76%,var(--teal) 76% 100%);-webkit-background-clip:text;background-clip:text}
+.hero h1{font-weight:200;font-size:clamp(44px,9vw,76px);letter-spacing:.01em;line-height:1.08;max-width:340px;color:#fff}
 .hero .sub{margin-top:22px;color:var(--ink);font-size:14px;max-width:520px}
 .hero .sub .companies{color:var(--grey);font-size:12.5px;letter-spacing:.04em}
 main{max-width:880px;margin:0 auto;padding:8px 24px 64px}
@@ -32,7 +32,7 @@ main{max-width:880px;margin:0 auto;padding:8px 24px 64px}
 .filter{background:none;border:none;font:inherit;font-size:14px;color:var(--grey);padding:4px 0;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}
 .filter.active{color:var(--ink);border-bottom-color:var(--teal);font-weight:600}
 .item{display:flex;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
-.date{flex:0 0 52px;color:var(--grey);font-size:13px;padding-top:4px;display:flex;align-items:center;gap:8px;height:fit-content}
+.date{flex:0 0 54px;width:54px;height:54px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
 .meta{color:var(--teal);font-size:12.5px;font-weight:600;letter-spacing:.03em}
 .meta .sep{color:var(--grey);margin:0 8px;font-weight:400}
@@ -42,21 +42,21 @@ p{color:#3f444b;font-size:14.5px;overflow-wrap:break-word}
 .source{display:inline-block;margin-top:12px;color:var(--teal);font-size:13px;text-decoration:none;font-weight:600}
 .source span{color:var(--grey);font-weight:400;margin-left:10px}
 footer{max-width:880px;margin:0 auto;padding:0 24px 48px;color:var(--grey);font-size:12px}
-@media(max-width:560px){.hero{padding:44px 20px 40px}.hero .circle{left:-190px;width:400px;height:400px}.hero h1{max-width:250px;background:linear-gradient(90deg,#fff 0 68%,var(--teal) 68% 100%);-webkit-background-clip:text;background-clip:text}main{padding:8px 20px 56px}.item{gap:12px}.date{flex-basis:44px}}
+@media(max-width:560px){.hero{padding:44px 20px 40px}.hero .circle{left:-190px;width:400px;height:400px}.hero h1{max-width:250px;}main{padding:8px 20px 56px}.item{gap:12px}.date{flex-basis:48px;width:48px;height:48px;font-size:12px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="circle"></div><div class="rings"></div>
 <div class="inner">
-<h1>Technology<br>News</h1>
+<h1>Tech<br>News</h1>
 <div class="sub"><div class="companies">Google · OpenAI · Anthropic · Meta · SpaceX · X · TikTok · LINE Yahoo</div>
 New services launching in Japan, and new advertising opportunities — checked every day.</div>
 </div></header>
 <main>
-<div class="status"><span><b>17</b> 件</span><span>最終更新 2026/12/24 10:09 JST</span></div>
+<div class="status"><span><b>17</b> 件</span><span>最終更新 2026/12/24 10:12 JST</span></div>
 <nav class="filters"><button class="filter active" data-f="all">すべて</button><button class="filter" data-f="広告媒体">広告媒体</button><button class="filter" data-f="Meta">Meta</button><button class="filter" data-f="Anthropic">Anthropic</button><button class="filter" data-f="OpenAI">OpenAI</button><button class="filter" data-f="LINEヤフー">LINEヤフー</button><button class="filter" data-f="Google">Google</button><button class="filter" data-f="TikTok">TikTok</button></nav>
 <article class="item" data-company="広告媒体">
-  <div class="date"><span class="dot"></span>12/21</div>
+  <div class="date">12/21</div>
   <div class="body">
     <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
     <h2><a href="https://yama.minato-yamaguchi.co.jp/press/uncategorized/c136127_r15/" target="_blank" rel="noopener">福岡市地下鉄デジタルサイネージ広告、第1期媒体の販売受付を開始</a></h2>
@@ -64,7 +64,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://yama.minato-yamaguchi.co.jp/press/uncategorized/c136127_r15/" target="_blank" rel="noopener">ソースを見る ↗<span>yama.minato-yamaguchi.co.jp</span></a>
   </div>
 </article><article class="item" data-company="Meta">
-  <div class="date"><span class="dot"></span>12/21</div>
+  <div class="date">12/21</div>
   <div class="body">
     <div class="meta">Meta<span class="sep">/</span>新機能</div>
     <h2><a href="https://news.yahoo.co.jp/articles/de28180d4c1cad6dd4430d305295e960fab35fdc" target="_blank" rel="noopener">Meta、AI同士で日程調整する「Muse Network」を発表</a></h2>
@@ -72,7 +72,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://news.yahoo.co.jp/articles/de28180d4c1cad6dd4430d305295e960fab35fdc" target="_blank" rel="noopener">ソースを見る ↗<span>news.yahoo.co.jp</span></a>
   </div>
 </article><article class="item" data-company="Anthropic">
-  <div class="date"><span class="dot"></span>12/21</div>
+  <div class="date">12/21</div>
   <div class="body">
     <div class="meta">Anthropic<span class="sep">/</span>新サービス</div>
     <h2><a href="https://note.com/ryworkshop/n/n05d779f9c7fc" target="_blank" rel="noopener">Anthropic、「Claude Opus 5.6」と「Claude Sonnet 5.6」を公開</a></h2>
@@ -80,7 +80,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://note.com/ryworkshop/n/n05d779f9c7fc" target="_blank" rel="noopener">ソースを見る ↗<span>note.com</span></a>
   </div>
 </article><article class="item" data-company="OpenAI">
-  <div class="date"><span class="dot"></span>12/18</div>
+  <div class="date">12/18</div>
   <div class="body">
     <div class="meta">OpenAI<span class="sep">/</span>新機能</div>
     <h2><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004206/" target="_blank" rel="noopener">OpenAI、音声対話AI「GPT-Live-1.2」を日本を含む地域で提供開始</a></h2>
@@ -88,7 +88,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.itmedia.co.jp/news/article/2612/19/2000004206/" target="_blank" rel="noopener">ソースを見る ↗<span>www.itmedia.co.jp</span></a>
   </div>
 </article><article class="item" data-company="LINEヤフー">
-  <div class="date"><span class="dot"></span>12/17</div>
+  <div class="date">12/17</div>
   <div class="body">
     <div class="meta">LINEヤフー<span class="sep">/</span>新機能</div>
     <h2><a href="https://www.lycbiz.com/jp/news/business-manager/20261118/" target="_blank" rel="noopener">LINEヤフー、動的ディスプレイ広告がビジネスマネージャー「商品管理」のカタログに対応</a></h2>
@@ -96,7 +96,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.lycbiz.com/jp/news/business-manager/20261118/" target="_blank" rel="noopener">ソースを見る ↗<span>LINEヤフー for Business</span></a>
   </div>
 </article><article class="item" data-company="広告媒体">
-  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="date">12/14</div>
   <div class="body">
     <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
     <h2><a href="https://www.hokkaido-np.co.jp/article/1426228" target="_blank" rel="noopener">CITY VISION AOYAMA、LIVE BOARDでインプレッション販売を開始</a></h2>
@@ -104,7 +104,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.hokkaido-np.co.jp/article/1426228" target="_blank" rel="noopener">ソースを見る ↗<span>www.hokkaido-np.co.jp</span></a>
   </div>
 </article><article class="item" data-company="広告媒体">
-  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="date">12/14</div>
   <div class="body">
     <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
     <h2><a href="https://japan.zdnet.com/release/31232483/" target="_blank" rel="noopener">南青山3丁目「CITY VISION AOYAMA」でVAC広告配信を開始</a></h2>
@@ -112,7 +112,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://japan.zdnet.com/release/31232483/" target="_blank" rel="noopener">ソースを見る ↗<span>japan.zdnet.com</span></a>
   </div>
 </article><article class="item" data-company="広告媒体">
-  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="date">12/14</div>
   <div class="body">
     <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
     <h2><a href="https://www.fukuishimbun.co.jp/articles/-/2766576" target="_blank" rel="noopener">京成本線勝田台駅「勝田台STATION VISION」でVAC広告配信を開始</a></h2>
@@ -120,7 +120,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.fukuishimbun.co.jp/articles/-/2766576" target="_blank" rel="noopener">ソースを見る ↗<span>www.fukuishimbun.co.jp</span></a>
   </div>
 </article><article class="item" data-company="Google">
-  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="date">12/14</div>
   <div class="body">
     <div class="meta">Google<span class="sep">/</span>新機能</div>
     <h2><a href="https://www.itmedia.co.jp/news/article/2612/15/2000004030/" target="_blank" rel="noopener">Google、Gemini LiveをAIエージェント化し日本でも無料提供開始</a></h2>
@@ -128,7 +128,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.itmedia.co.jp/news/article/2612/15/2000004030/" target="_blank" rel="noopener">ソースを見る ↗<span>www.itmedia.co.jp</span></a>
   </div>
 </article><article class="item" data-company="LINEヤフー">
-  <div class="date"><span class="dot"></span>12/09</div>
+  <div class="date">12/09</div>
   <div class="body">
     <div class="meta">LINEヤフー<span class="sep">/</span>新機能</div>
     <h2><a href="https://www.lycbiz.com/jp/news/ly-ads/20261111-02/" target="_blank" rel="noopener">LINEヤフー広告、ディスプレイ広告（運用型）で「チャット誘導広告」の提供を開始</a></h2>
@@ -136,7 +136,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.lycbiz.com/jp/news/ly-ads/20261111-02/" target="_blank" rel="noopener">ソースを見る ↗<span>LINEヤフー for Business</span></a>
   </div>
 </article><article class="item" data-company="Meta">
-  <div class="date"><span class="dot"></span>12/09</div>
+  <div class="date">12/09</div>
   <div class="body">
     <div class="meta">Meta<span class="sep">/</span>日本提供開始</div>
     <h2><a href="https://www.fashionsnap.com/article/2026-12-09/instagram-tv-release/" target="_blank" rel="noopener">Meta、「Instagram for TV」の日本提供を開始</a></h2>
@@ -144,7 +144,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.fashionsnap.com/article/2026-12-09/instagram-tv-release/" target="_blank" rel="noopener">ソースを見る ↗<span>www.fashionsnap.com</span></a>
   </div>
 </article><article class="item" data-company="Google">
-  <div class="date"><span class="dot"></span>12/09</div>
+  <div class="date">12/09</div>
   <div class="body">
     <div class="meta">Google<span class="sep">/</span>日本提供開始</div>
     <h2><a href="https://ai.e-team.co.jp/blog/gemini-agent-global-rollout-2026" target="_blank" rel="noopener">Google、仕事用AIエージェント「Geminiエージェント」を日本で順次提供開始</a></h2>
@@ -152,7 +152,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://ai.e-team.co.jp/blog/gemini-agent-global-rollout-2026" target="_blank" rel="noopener">ソースを見る ↗<span>ai.e-team.co.jp</span></a>
   </div>
 </article><article class="item" data-company="広告媒体">
-  <div class="date"><span class="dot"></span>12/08</div>
+  <div class="date">12/08</div>
   <div class="body">
     <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
     <h2><a href="https://www.neworder.co.jp/2026/12/11/prime-video-ads-japan/" target="_blank" rel="noopener">Prime Video、地域別インタラクティブ動画広告を日本で開始</a></h2>
@@ -160,7 +160,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://www.neworder.co.jp/2026/12/11/prime-video-ads-japan/" target="_blank" rel="noopener">ソースを見る ↗<span>www.neworder.co.jp</span></a>
   </div>
 </article><article class="item" data-company="LINEヤフー">
-  <div class="date"><span class="dot"></span>12/07</div>
+  <div class="date">12/07</div>
   <div class="body">
     <div class="meta">LINEヤフー<span class="sep">/</span>新機能</div>
     <h2><a href="https://news.yahoo.co.jp/articles/d36304c55dc6a0e4271f54b0d6ff3c72508f3c58" target="_blank" rel="noopener">LINE、トークでAIエージェントを呼べる「お願い」機能を提供開始</a></h2>
@@ -168,7 +168,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://news.yahoo.co.jp/articles/d36304c55dc6a0e4271f54b0d6ff3c72508f3c58" target="_blank" rel="noopener">ソースを見る ↗<span>news.yahoo.co.jp</span></a>
   </div>
 </article><article class="item" data-company="TikTok">
-  <div class="date"><span class="dot"></span>11/20</div>
+  <div class="date">11/20</div>
   <div class="body">
     <div class="meta">TikTok<span class="sep">/</span>新機能</div>
     <h2><a href="https://webtan.impress.co.jp/n/2026/11/26/53668" target="_blank" rel="noopener">TikTok、AI生成コンテンツの透明性確認と肖像検出機能を導入</a></h2>
@@ -176,7 +176,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://webtan.impress.co.jp/n/2026/11/26/53668" target="_blank" rel="noopener">ソースを見る ↗<span>webtan.impress.co.jp</span></a>
   </div>
 </article><article class="item" data-company="広告媒体">
-  <div class="date"><span class="dot"></span>—</div>
+  <div class="date">—</div>
   <div class="body">
     <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
     <h2><a href="https://japan.zdnet.com/release/31230818/" target="_blank" rel="noopener">勝田台STATION VISION、LIVE BOARDでインプレッション販売を開始</a></h2>
@@ -184,7 +184,7 @@ New services launching in Japan, and new advertising opportunities — checked e
     <a class="source" href="https://japan.zdnet.com/release/31230818/" target="_blank" rel="noopener">ソースを見る ↗<span>japan.zdnet.com</span></a>
   </div>
 </article><article class="item" data-company="Meta">
-  <div class="date"><span class="dot"></span>—</div>
+  <div class="date">—</div>
   <div class="body">
     <div class="meta">Meta<span class="sep">/</span>日本提供開始</div>
     <h2><a href="https://about.fb.com/ja/news/2026/12/" target="_blank" rel="noopener">Meta、「Muse」のボイスモードを日本で提供開始</a></h2>
