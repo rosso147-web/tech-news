@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tech News</title>
+<meta name="description" content="New services launching in Japan, and new advertising opportunities — checked every day.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tech News">
+<meta name="theme-color" content="#0aa0ad">
+<style>
+:root{--teal:#0aa0ad;--ink:#1a1a1a;--grey:#6b7280;--line:#e5e7eb;--bg:#fbfbf9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%}
+.hero{position:relative;overflow:hidden;background:#fff;padding:56px 24px 48px}
+.hero .circle{position:absolute;left:-140px;top:50%;transform:translateY(-50%);width:440px;height:440px;border-radius:50%;background:var(--teal)}
+.hero .rings{position:absolute;right:-120px;top:50%;transform:translateY(-50%);width:420px;height:420px;border-radius:50%;border:1.5px solid var(--teal);opacity:.55}
+.hero .rings::before,.hero .rings::after{content:"";position:absolute;border-radius:50%;border:1.5px solid var(--teal)}
+.hero .rings::before{inset:56px}.hero .rings::after{inset:112px}
+.hero .inner{position:relative;max-width:880px;margin:0 auto}
+.hero h1{font-weight:200;font-size:clamp(44px,9vw,76px);letter-spacing:.01em;line-height:1.08;color:#fff;max-width:340px}
+.hero .sub{margin-top:22px;color:var(--ink);font-size:14px;max-width:520px}
+.hero .sub .companies{color:var(--grey);font-size:12.5px;letter-spacing:.04em}
+main{max-width:880px;margin:0 auto;padding:8px 24px 64px}
+.status{display:flex;gap:20px;align-items:baseline;padding:20px 0 4px;color:var(--grey);font-size:13px}
+.status b{color:var(--ink);font-size:22px;font-weight:600}
+.filters{display:flex;gap:22px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line);scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter{background:none;border:none;font:inherit;font-size:14px;color:var(--grey);padding:4px 0;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent}
+.filter.active{color:var(--ink);border-bottom-color:var(--teal);font-weight:600}
+.item{display:flex;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.date{flex:0 0 52px;color:var(--grey);font-size:13px;padding-top:4px;display:flex;align-items:center;gap:8px;height:fit-content}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex:none}
+.meta{color:var(--teal);font-size:12.5px;font-weight:600;letter-spacing:.03em}
+.meta .sep{color:var(--grey);margin:0 8px;font-weight:400}
+h2{font-size:19px;line-height:1.45;margin:6px 0 8px;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+h2 a{color:var(--ink);text-decoration:none}
+p{color:#3f444b;font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere}
+.source{display:inline-block;margin-top:12px;color:var(--teal);font-size:13px;text-decoration:none;font-weight:600}
+.source span{color:var(--grey);font-weight:400;margin-left:10px}
+footer{max-width:880px;margin:0 auto;padding:0 24px 48px;color:var(--grey);font-size:12px}
+@media(max-width:560px){.hero{padding:44px 20px 40px}.hero .circle{left:-190px;width:400px;height:400px}.hero h1{max-width:250px}main{padding:8px 20px 56px}.item{gap:12px}.date{flex-basis:44px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="circle"></div><div class="rings"></div>
+<div class="inner">
+<h1>Technology<br>News</h1>
+<div class="sub"><div class="companies">Google · OpenAI · Anthropic · Meta · SpaceX · X · TikTok · LINE Yahoo</div>
+New services launching in Japan, and new advertising opportunities — checked every day.</div>
+</div></header>
+<main>
+<div class="status"><span><b>17</b> 件</span><span>最終更新 2026/12/24 09:56 JST</span></div>
+<nav class="filters"><button class="filter active" data-f="all">すべて</button><button class="filter" data-f="広告媒体">広告媒体</button><button class="filter" data-f="Meta">Meta</button><button class="filter" data-f="Anthropic">Anthropic</button><button class="filter" data-f="OpenAI">OpenAI</button><button class="filter" data-f="LINEヤフー">LINEヤフー</button><button class="filter" data-f="Google">Google</button><button class="filter" data-f="TikTok">TikTok</button></nav>
+<article class="item" data-company="広告媒体">
+  <div class="date"><span class="dot"></span>12/21</div>
+  <div class="body">
+    <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
+    <h2><a href="https://yama.minato-yamaguchi.co.jp/press/uncategorized/c136127_r15/" target="_blank" rel="noopener">福岡市地下鉄デジタルサイネージ広告、第1期媒体の販売受付を開始</a></h2>
+    <p>2027年5月運用開始予定の第1期として、天神駅・天神南駅・西新駅・櫛田神社前駅の4駅8カ所のデジタルサイネージ広告媒体の販売受付を2026年12月から開始した。大型LEDビジョンや柱巻き型サイネージなど、駅空間の特性を生かした媒体が展開される。</p>
+    <a class="source" href="https://yama.minato-yamaguchi.co.jp/press/uncategorized/c136127_r15/" target="_blank" rel="noopener">ソースを見る ↗<span>yama.minato-yamaguchi.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="Meta">
+  <div class="date"><span class="dot"></span>12/21</div>
+  <div class="body">
+    <div class="meta">Meta<span class="sep">/</span>新機能</div>
+    <h2><a href="https://news.yahoo.co.jp/articles/de28180d4c1cad6dd4430d305295e960fab35fdc" target="_blank" rel="noopener">Meta、AI同士で日程調整する「Muse Network」を発表</a></h2>
+    <p>友人のMuseとやりとりして食事や旅行の日程候補を提示する新機能で、日本を含むMuseの全提供地域で展開する。旅行計画表や買い物リストを作れる「スペース」にも共有・共同編集機能が追加される。</p>
+    <a class="source" href="https://news.yahoo.co.jp/articles/de28180d4c1cad6dd4430d305295e960fab35fdc" target="_blank" rel="noopener">ソースを見る ↗<span>news.yahoo.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="Anthropic">
+  <div class="date"><span class="dot"></span>12/21</div>
+  <div class="body">
+    <div class="meta">Anthropic<span class="sep">/</span>新サービス</div>
+    <h2><a href="https://note.com/ryworkshop/n/n05d779f9c7fc" target="_blank" rel="noopener">Anthropic、「Claude Opus 5.6」と「Claude Sonnet 5.6」を公開</a></h2>
+    <p>図面・グラフ・画面などを見る力が伸び、Sonnet 5.6は無料プラン、Opus 5.6は有料プランで使える。有料プランは日本時間1月4日朝9時まで、条件付きで使える量が最大2倍になる。</p>
+    <a class="source" href="https://note.com/ryworkshop/n/n05d779f9c7fc" target="_blank" rel="noopener">ソースを見る ↗<span>note.com</span></a>
+  </div>
+</article><article class="item" data-company="OpenAI">
+  <div class="date"><span class="dot"></span>12/18</div>
+  <div class="body">
+    <div class="meta">OpenAI<span class="sep">/</span>新機能</div>
+    <h2><a href="https://www.itmedia.co.jp/news/article/2612/19/2000004206/" target="_blank" rel="noopener">OpenAI、音声対話AI「GPT-Live-1.2」を日本を含む地域で提供開始</a></h2>
+    <p>OpenAIは2026年12月18日（現地時間）に音声対話AIモデル「GPT-Live-1.2」を発表し、同日から日本を含むChatGPT提供地域でPlus、Pro、Business、Enterpriseの標準音声モデルとして順次提供する。ライブ映像と画面共有はiOS・Android版ChatGPTで利用できる。</p>
+    <a class="source" href="https://www.itmedia.co.jp/news/article/2612/19/2000004206/" target="_blank" rel="noopener">ソースを見る ↗<span>www.itmedia.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="LINEヤフー">
+  <div class="date"><span class="dot"></span>12/17</div>
+  <div class="body">
+    <div class="meta">LINEヤフー<span class="sep">/</span>新機能</div>
+    <h2><a href="https://www.lycbiz.com/jp/news/business-manager/20261118/" target="_blank" rel="noopener">LINEヤフー、動的ディスプレイ広告がビジネスマネージャー「商品管理」のカタログに対応</a></h2>
+    <p>ディスプレイ広告（運用型）の動的ディスプレイ広告で、商品リストファイルのアップロードに代えてビジネスマネージャー商品管理の「カタログ」を利用した配信に対応しました。検索広告（ショッピング）と共通の商品データを使えます。</p>
+    <a class="source" href="https://www.lycbiz.com/jp/news/business-manager/20261118/" target="_blank" rel="noopener">ソースを見る ↗<span>LINEヤフー for Business</span></a>
+  </div>
+</article><article class="item" data-company="広告媒体">
+  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="body">
+    <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
+    <h2><a href="https://www.hokkaido-np.co.jp/article/1426228" target="_blank" rel="noopener">CITY VISION AOYAMA、LIVE BOARDでインプレッション販売を開始</a></h2>
+    <p>LIVE BOARDは2026年12月14日から南青山3丁目「CITY VISION AOYAMA」のビル壁面デジタルサイネージをLIVE BOARDマーケットプレイスに接続し、従来の販売方法に加えてインプレッション（VAC）によるデジタルOOH広告販売を可能にした。</p>
+    <a class="source" href="https://www.hokkaido-np.co.jp/article/1426228" target="_blank" rel="noopener">ソースを見る ↗<span>www.hokkaido-np.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="広告媒体">
+  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="body">
+    <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
+    <h2><a href="https://japan.zdnet.com/release/31232483/" target="_blank" rel="noopener">南青山3丁目「CITY VISION AOYAMA」でVAC広告配信を開始</a></h2>
+    <p>2026年12月14日からビル壁面デジタルサイネージがLIVE BOARDマーケットプレイスに接続され、従来の期間・回数指定に加え、実際に広告を見たと推定できる人数をベースにしたインプレッション（VAC）販売も可能になる。対象は南青山3丁目交差点の屋外広告メディア。</p>
+    <a class="source" href="https://japan.zdnet.com/release/31232483/" target="_blank" rel="noopener">ソースを見る ↗<span>japan.zdnet.com</span></a>
+  </div>
+</article><article class="item" data-company="広告媒体">
+  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="body">
+    <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
+    <h2><a href="https://www.fukuishimbun.co.jp/articles/-/2766576" target="_blank" rel="noopener">京成本線勝田台駅「勝田台STATION VISION」でVAC広告配信を開始</a></h2>
+    <p>2026年12月14日からLIVE BOARDマーケットプレイスに接続され、従来の期間・回数指定に加え、実際に広告を見たと推定できる人数をベースにしたインプレッション（VAC）販売が一部で可能になる。対象は京成本線勝田台駅に設置されたサイネージ。</p>
+    <a class="source" href="https://www.fukuishimbun.co.jp/articles/-/2766576" target="_blank" rel="noopener">ソースを見る ↗<span>www.fukuishimbun.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="Google">
+  <div class="date"><span class="dot"></span>12/14</div>
+  <div class="body">
+    <div class="meta">Google<span class="sep">/</span>新機能</div>
+    <h2><a href="https://www.itmedia.co.jp/news/article/2612/15/2000004030/" target="_blank" rel="noopener">Google、Gemini LiveをAIエージェント化し日本でも無料提供開始</a></h2>
+    <p>音声会話を続けながら複数作業を並行して任せられ、会話終了後もバックグラウンドで作業を続けるようになった。Android・iOS版Geminiアプリで、日本を含む世界（英国と欧州経済領域を除く）で無料提供を順次開始する。</p>
+    <a class="source" href="https://www.itmedia.co.jp/news/article/2612/15/2000004030/" target="_blank" rel="noopener">ソースを見る ↗<span>www.itmedia.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="LINEヤフー">
+  <div class="date"><span class="dot"></span>12/09</div>
+  <div class="body">
+    <div class="meta">LINEヤフー<span class="sep">/</span>新機能</div>
+    <h2><a href="https://www.lycbiz.com/jp/news/ly-ads/20261111-02/" target="_blank" rel="noopener">LINEヤフー広告、ディスプレイ広告（運用型）で「チャット誘導広告」の提供を開始</a></h2>
+    <p>広告をクリックしたユーザーをLINE公式アカウントのトークルームへ誘導し、設定したシナリオに沿ってメッセージを自動送信できる広告です。利用にはビジネスマネージャーとLINE公式アカウントの認証、および各アカウントの接続が必要です。</p>
+    <a class="source" href="https://www.lycbiz.com/jp/news/ly-ads/20261111-02/" target="_blank" rel="noopener">ソースを見る ↗<span>LINEヤフー for Business</span></a>
+  </div>
+</article><article class="item" data-company="Meta">
+  <div class="date"><span class="dot"></span>12/09</div>
+  <div class="body">
+    <div class="meta">Meta<span class="sep">/</span>日本提供開始</div>
+    <h2><a href="https://www.fashionsnap.com/article/2026-12-09/instagram-tv-release/" target="_blank" rel="noopener">Meta、「Instagram for TV」の日本提供を開始</a></h2>
+    <p>Apple TV、Google TV、Amazon Fire TV Stickの対応デバイスで利用でき、テレビの大画面でリール動画を視聴できる。興味関心などに基づいて整理されたリール動画を楽しめる「チャンネル」機能も導入された。</p>
+    <a class="source" href="https://www.fashionsnap.com/article/2026-12-09/instagram-tv-release/" target="_blank" rel="noopener">ソースを見る ↗<span>www.fashionsnap.com</span></a>
+  </div>
+</article><article class="item" data-company="Google">
+  <div class="date"><span class="dot"></span>12/09</div>
+  <div class="body">
+    <div class="meta">Google<span class="sep">/</span>日本提供開始</div>
+    <h2><a href="https://ai.e-team.co.jp/blog/gemini-agent-global-rollout-2026" target="_blank" rel="noopener">Google、仕事用AIエージェント「Geminiエージェント」を日本で順次提供開始</a></h2>
+    <p>2026年12月10日からGoogle Workspaceに順次標準搭載され、目的を伝えるとGmailやドキュメントなどをまたいで調査・資料作成・メール下書きなどを進める。まず新規セルフサービス契約から提供され、既存組織へは今後数週間で広がる。</p>
+    <a class="source" href="https://ai.e-team.co.jp/blog/gemini-agent-global-rollout-2026" target="_blank" rel="noopener">ソースを見る ↗<span>ai.e-team.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="広告媒体">
+  <div class="date"><span class="dot"></span>12/08</div>
+  <div class="body">
+    <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
+    <h2><a href="https://www.neworder.co.jp/2026/12/11/prime-video-ads-japan/" target="_blank" rel="noopener">Prime Video、地域別インタラクティブ動画広告を日本で開始</a></h2>
+    <p>2026年12月8日から、視聴者の地域に合わせて近くの店舗情報や地域限定キャンペーンを出し分けられる位置情報に基づくインタラクティブ動画広告が日本でも使えるようになった。Prime Video広告はAmazonで物を売っていなくても出稿できる。</p>
+    <a class="source" href="https://www.neworder.co.jp/2026/12/11/prime-video-ads-japan/" target="_blank" rel="noopener">ソースを見る ↗<span>www.neworder.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="LINEヤフー">
+  <div class="date"><span class="dot"></span>12/07</div>
+  <div class="body">
+    <div class="meta">LINEヤフー<span class="sep">/</span>新機能</div>
+    <h2><a href="https://news.yahoo.co.jp/articles/d36304c55dc6a0e4271f54b0d6ff3c72508f3c58" target="_blank" rel="noopener">LINE、トークでAIエージェントを呼べる「お願い」機能を提供開始</a></h2>
+    <p>LINEヤフーは2026年12月7日、LINEのトークルームで「@Agent i」に話しかけるとAIが会話の流れを踏まえて回答する新機能「お願い」の提供を開始した。</p>
+    <a class="source" href="https://news.yahoo.co.jp/articles/d36304c55dc6a0e4271f54b0d6ff3c72508f3c58" target="_blank" rel="noopener">ソースを見る ↗<span>news.yahoo.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="TikTok">
+  <div class="date"><span class="dot"></span>11/20</div>
+  <div class="body">
+    <div class="meta">TikTok<span class="sep">/</span>新機能</div>
+    <h2><a href="https://webtan.impress.co.jp/n/2026/11/26/53668" target="_blank" rel="noopener">TikTok、AI生成コンテンツの透明性確認と肖像検出機能を導入</a></h2>
+    <p>TikTokを日本で運営するBytedanceは2026年11月20日、AI生成コンテンツに関する透明性確認機能と、クリエイター向け肖像検出機能をTikTokに導入すると発表した。透明性確認機能はTikTokアカウントがなくても使用できる。</p>
+    <a class="source" href="https://webtan.impress.co.jp/n/2026/11/26/53668" target="_blank" rel="noopener">ソースを見る ↗<span>webtan.impress.co.jp</span></a>
+  </div>
+</article><article class="item" data-company="広告媒体">
+  <div class="date"><span class="dot"></span>—</div>
+  <div class="body">
+    <div class="meta">広告媒体<span class="sep">/</span>広告出稿開始</div>
+    <h2><a href="https://japan.zdnet.com/release/31230818/" target="_blank" rel="noopener">勝田台STATION VISION、LIVE BOARDでインプレッション販売を開始</a></h2>
+    <p>LIVE BOARDは2026年12月14日から京成本線勝田台駅「勝田台STATION VISION」をLIVE BOARDマーケットプレイスに接続し、従来の販売方法に加えてインプレッション（VAC）によるデジタルOOH広告販売を一部で可能にした。</p>
+    <a class="source" href="https://japan.zdnet.com/release/31230818/" target="_blank" rel="noopener">ソースを見る ↗<span>japan.zdnet.com</span></a>
+  </div>
+</article><article class="item" data-company="Meta">
+  <div class="date"><span class="dot"></span>—</div>
+  <div class="body">
+    <div class="meta">Meta<span class="sep">/</span>日本提供開始</div>
+    <h2><a href="https://about.fb.com/ja/news/2026/12/" target="_blank" rel="noopener">Meta、「Muse」のボイスモードを日本で提供開始</a></h2>
+    <p>パーソナルAIエージェント「Muse」のボイスモードが日本で提供開始された。音声を通じて、より自然で直感的な対話ができるようになる。</p>
+    <a class="source" href="https://about.fb.com/ja/news/2026/12/" target="_blank" rel="noopener">ソースを見る ↗<span>about.fb.com</span></a>
+  </div>
+</article>
+</main>
+<footer>日本向けの新サービス・新機能と、新しく広告を出せるようになった媒体の発表を毎日チェックしています。</footer>
+<script>
+document.querySelectorAll('.filter').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.filter').forEach(function(x){x.classList.remove('active')});
+b.classList.add('active');
+var f=b.dataset.f;
+document.querySelectorAll('.item').forEach(function(it){it.style.display=(f==='all'||it.dataset.company===f)?'':'none'});
+})});
+</script>
+</body>
+</html>
