@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trader's Brief</title>
+<meta name="description" content="政経の動きと相場を毎日まとめ、短期・中期・長期の見通しと投資例を提示します。">
+<meta name="theme-color" content="#0891b2">
+<style>
+:root{--cyan:#0891b2;--cyan-d:#0e7490;--ink:#14181c;--grey:#5f6b73;--line:#e3e8eb;--bg:#fff;--soft:#f2f8fa}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-text-size-adjust:100%;padding-bottom:76px}
+.hero{position:relative;background:#04121c;color:#fff;overflow:hidden}
+.heroart{display:block;width:100%;height:300px}
+.herotext{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px;background:linear-gradient(transparent 30%,rgba(4,18,28,.88))}
+.hero h1{font-family:"Hiragino Mincho ProN","Yu Mincho","MS PMincho",serif;font-style:italic;font-weight:600;font-size:clamp(38px,8vw,64px);line-height:1.1;letter-spacing:.01em}
+.hero .sub{margin-top:8px;font-size:14px;color:#c9edf5}
+.hero .meta2{margin-top:4px;font-size:12.5px;color:#8fc7d4}
+main{max-width:920px;margin:0 auto;padding:0 24px 40px}
+section{padding:36px 0 8px;scroll-margin-top:16px}
+h2{font-size:22px;font-weight:700;border-left:6px solid var(--cyan);padding-left:12px;margin-bottom:18px}
+h3{font-size:16.5px;font-weight:700;line-height:1.5}
+p{font-size:14.5px;color:#2c343a;overflow-wrap:break-word}
+.note{color:var(--grey);font-size:13.5px}
+.src{display:inline-block;margin-top:10px;color:var(--cyan-d);font-size:13px;font-weight:600;text-decoration:none}
+.conclusionbox{background:var(--cyan);color:#fff;padding:24px}
+.conclusionbox .stance{font-size:13px;font-weight:700;letter-spacing:.08em}
+.conclusionbox ul{list-style:none;margin-top:10px}
+.conclusionbox li{font-size:16px;font-weight:600;line-height:1.7;padding:8px 0;border-top:1px solid rgba(255,255,255,.35)}
+.conclusionbox li:first-child{border-top:none}
+.nikkei{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;padding:18px 0 4px}
+.nikkei .v{font-size:34px;font-weight:700}
+.nikkei .c{color:var(--cyan-d);font-weight:700}
+.nikkei .asof{color:var(--grey);font-size:13px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.quote{border:1px solid var(--line);padding:16px}
+.qhead{display:flex;justify-content:space-between;gap:8px}
+.qlabel{font-weight:700;font-size:14px}.qsymbol{color:var(--grey);font-size:12px}
+.qprice{font-size:26px;font-weight:700;margin-top:6px}.qcur{font-size:12px;color:var(--grey);margin-left:6px;font-weight:400}
+.qchg{font-weight:700;font-size:14px}.qchg.up{color:var(--cyan-d)}.qchg.down{color:#be3455}
+.qasof{color:var(--grey);font-weight:400;font-size:12px;margin-left:10px}
+.spark{display:block;width:100%;height:48px;margin-top:10px}
+.topic,.analogue,.pick{padding:20px 0;border-bottom:1px solid var(--line)}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cat{color:var(--cyan-d);font-weight:700;font-size:13px}
+.impact{color:var(--grey);font-size:12px;display:flex;align-items:center;gap:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:#d7e3e8;display:inline-block}.dot.on{background:var(--cyan)}
+.effect,.trigger{margin-top:8px;background:var(--soft);padding:10px 12px}
+.tabs,.modeltabs,.amounttabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab,.mtab,.atab{font:inherit;font-size:14px;font-weight:600;padding:8px 16px;border:1px solid var(--cyan);background:#fff;color:var(--cyan-d);cursor:pointer}
+.tab.active,.mtab.active,.atab.active{background:var(--cyan);color:#fff}
+.horizon{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.scenario{border:1px solid var(--line);border-top:5px solid var(--grey);padding:16px}
+.scenario.bull{border-top-color:var(--cyan)}.scenario.bear{border-top-color:#be3455}
+.shead{display:flex;justify-content:space-between;align-items:baseline}
+.slabel{font-weight:700}.sprob{font-size:24px;font-weight:700;color:var(--cyan-d)}
+.bar{height:6px;background:#e3e8eb;margin:8px 0 12px}.bar span{display:block;height:100%;background:var(--cyan)}
+.range{color:var(--cyan-d);font-weight:700;margin:4px 0 8px}
+.bigbtn{font:inherit;font-size:15px;font-weight:700;background:var(--cyan);color:#fff;border:none;padding:14px 22px;cursor:pointer;margin-top:14px}
+.allocrow{display:grid;grid-template-columns:110px 1fr 120px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.allocbar{height:14px;background:#e3e8eb}.allocbar span{display:block;height:100%;background:var(--cyan)}
+.allocamt{text-align:right;font-weight:700}
+.event{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.edate{flex:0 0 76px;font-weight:700;color:var(--cyan-d);font-size:18px}
+.edate span{display:block;color:var(--grey);font-size:12px;font-weight:400}
+.past{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.past p{flex-basis:100%}
+.term{padding:14px 0;border-bottom:1px solid var(--line)}
+.phead{display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap}
+.pamount{color:var(--cyan-d);font-weight:700;white-space:nowrap}
+.disclaimer{background:#fff7ed;border:1px solid #f0c48c;padding:16px;margin-top:18px;font-size:13.5px}
+footer{max-width:920px;margin:0 auto;padding:24px;color:var(--grey);font-size:12.5px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav::-webkit-scrollbar{display:none}
+.navitem{flex:1 0 auto;font:inherit;font-size:13px;font-weight:600;color:var(--grey);background:none;border:none;border-top:3px solid transparent;padding:12px 10px;cursor:pointer;white-space:nowrap}
+.navitem.active{color:var(--cyan-d);border-top-color:var(--cyan)}
+[hidden]{display:none!important}
+@media(max-width:560px){main{padding:0 18px 32px}.heroart{height:230px}.allocrow{grid-template-columns:84px 1fr 104px;gap:8px;font-size:13.5px}.nikkei .v{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="hero"><svg class="heroart" viewBox="0 0 900 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="900" height="340" fill="#04121c"/>
+<g opacity=".5" stroke="#155e75" stroke-width="1"><line x1="0" y1="0" x2="0" y2="340"/><line x1="60" y1="0" x2="60" y2="340"/><line x1="120" y1="0" x2="120" y2="340"/><line x1="180" y1="0" x2="180" y2="340"/><line x1="240" y1="0" x2="240" y2="340"/><line x1="300" y1="0" x2="300" y2="340"/><line x1="360" y1="0" x2="360" y2="340"/><line x1="420" y1="0" x2="420" y2="340"/><line x1="480" y1="0" x2="480" y2="340"/><line x1="540" y1="0" x2="540" y2="340"/><line x1="600" y1="0" x2="600" y2="340"/><line x1="660" y1="0" x2="660" y2="340"/><line x1="720" y1="0" x2="720" y2="340"/><line x1="780" y1="0" x2="780" y2="340"/><line x1="840" y1="0" x2="840" y2="340"/><line x1="900" y1="0" x2="900" y2="340"/><line x1="0" y1="0" x2="900" y2="0"/><line x1="0" y1="42" x2="900" y2="42"/><line x1="0" y1="84" x2="900" y2="84"/><line x1="0" y1="126" x2="900" y2="126"/><line x1="0" y1="168" x2="900" y2="168"/><line x1="0" y1="210" x2="900" y2="210"/><line x1="0" y1="252" x2="900" y2="252"/><line x1="0" y1="294" x2="900" y2="294"/><line x1="0" y1="336" x2="900" y2="336"/></g>
+<g><rect x="70" y="70" width="230" height="150" rx="6" fill="#06202e" stroke="#22d3ee" stroke-width="2"/><line x1="97" y1="143" x2="97" y2="188" stroke="#0e7490" stroke-width="2"/><rect x="92" y="151" width="10" height="29" fill="#0e7490"/><line x1="119" y1="106" x2="119" y2="162" stroke="#22d3ee" stroke-width="2"/><rect x="114" y="114" width="10" height="40" fill="#22d3ee"/><line x1="141" y1="129" x2="141" y2="188" stroke="#22d3ee" stroke-width="2"/><rect x="136" y="137" width="10" height="43" fill="#22d3ee"/><line x1="163" y1="152" x2="163" y2="188" stroke="#0e7490" stroke-width="2"/><rect x="158" y="160" width="10" height="20" fill="#0e7490"/><line x1="185" y1="115" x2="185" y2="162" stroke="#22d3ee" stroke-width="2"/><rect x="180" y="123" width="10" height="31" fill="#22d3ee"/><line x1="207" y1="138" x2="207" y2="188" stroke="#22d3ee" stroke-width="2"/><rect x="202" y="146" width="10" height="34" fill="#22d3ee"/><line x1="229" y1="101" x2="229" y2="136" stroke="#0e7490" stroke-width="2"/><rect x="224" y="109" width="10" height="19" fill="#0e7490"/><line x1="251" y1="124" x2="251" y2="162" stroke="#22d3ee" stroke-width="2"/><rect x="246" y="132" width="10" height="22" fill="#22d3ee"/><line x1="273" y1="147" x2="273" y2="188" stroke="#22d3ee" stroke-width="2"/><rect x="268" y="155" width="10" height="25" fill="#22d3ee"/><rect x="165" y="220" width="40" height="26" fill="#0e3a4a"/></g>
+<g><rect x="335" y="45" width="230" height="150" rx="6" fill="#06202e" stroke="#22d3ee" stroke-width="2.5"/><line x1="362" y1="100" x2="362" y2="137" stroke="#0e7490" stroke-width="2"/><rect x="357" y="108" width="10" height="21" fill="#0e7490"/><line x1="384" y1="123" x2="384" y2="163" stroke="#22d3ee" stroke-width="2"/><rect x="379" y="131" width="10" height="24" fill="#22d3ee"/><line x1="406" y1="86" x2="406" y2="137" stroke="#22d3ee" stroke-width="2"/><rect x="401" y="94" width="10" height="35" fill="#22d3ee"/><line x1="428" y1="109" x2="428" y2="163" stroke="#0e7490" stroke-width="2"/><rect x="423" y="117" width="10" height="38" fill="#0e7490"/><line x1="450" y1="72" x2="450" y2="111" stroke="#22d3ee" stroke-width="2"/><rect x="445" y="80" width="10" height="23" fill="#22d3ee"/><line x1="472" y1="95" x2="472" y2="137" stroke="#22d3ee" stroke-width="2"/><rect x="467" y="103" width="10" height="26" fill="#22d3ee"/><line x1="494" y1="118" x2="494" y2="163" stroke="#0e7490" stroke-width="2"/><rect x="489" y="126" width="10" height="29" fill="#0e7490"/><line x1="516" y1="81" x2="516" y2="137" stroke="#22d3ee" stroke-width="2"/><rect x="511" y="89" width="10" height="40" fill="#22d3ee"/><line x1="538" y1="104" x2="538" y2="163" stroke="#22d3ee" stroke-width="2"/><rect x="533" y="112" width="10" height="43" fill="#22d3ee"/><rect x="430" y="195" width="40" height="26" fill="#0e3a4a"/></g>
+<g><rect x="600" y="70" width="230" height="150" rx="6" fill="#06202e" stroke="#22d3ee" stroke-width="2"/><line x1="627" y1="107" x2="627" y2="162" stroke="#0e7490" stroke-width="2"/><rect x="622" y="115" width="10" height="39" fill="#0e7490"/><line x1="649" y1="130" x2="649" y2="188" stroke="#22d3ee" stroke-width="2"/><rect x="644" y="138" width="10" height="42" fill="#22d3ee"/><line x1="671" y1="153" x2="671" y2="188" stroke="#22d3ee" stroke-width="2"/><rect x="666" y="161" width="10" height="19" fill="#22d3ee"/><line x1="693" y1="116" x2="693" y2="162" stroke="#0e7490" stroke-width="2"/><rect x="688" y="124" width="10" height="30" fill="#0e7490"/><line x1="715" y1="139" x2="715" y2="188" stroke="#22d3ee" stroke-width="2"/><rect x="710" y="147" width="10" height="33" fill="#22d3ee"/><line x1="737" y1="102" x2="737" y2="136" stroke="#22d3ee" stroke-width="2"/><rect x="732" y="110" width="10" height="18" fill="#22d3ee"/><line x1="759" y1="125" x2="759" y2="162" stroke="#0e7490" stroke-width="2"/><rect x="754" y="133" width="10" height="21" fill="#0e7490"/><line x1="781" y1="148" x2="781" y2="188" stroke="#22d3ee" stroke-width="2"/><rect x="776" y="156" width="10" height="24" fill="#22d3ee"/><line x1="803" y1="111" x2="803" y2="162" stroke="#22d3ee" stroke-width="2"/><rect x="798" y="119" width="10" height="35" fill="#22d3ee"/><rect x="695" y="220" width="40" height="26" fill="#0e3a4a"/></g>
+<rect x="40" y="252" width="820" height="10" fill="#0e3a4a"/>
+<polyline points="60,300 220,282 380,292 540,262 700,272 850,240" fill="none" stroke="#22d3ee" stroke-width="2" opacity=".65"/>
+</svg>
+<div class="herotext"><h1>Trader's Brief</h1>
+<div class="sub">政経と相場の毎日メモ — 短期・中期・長期の見通しと投資例</div>
+<div class="meta2">2027-01-02 レポート ／ 最終更新 2027/01/02 15:16 JST</div></div></header>
+
+<main id="mainview">
+<section id="conclusion"><h2>今日の結論</h2>
+<div class="conclusionbox"><div class="stance">構え：慎重寄り</div><ul><li>慎重寄りが無難で、米株安と日米の利上げ（お金の借り賃の引き上げ）が続く間は株価が振れやすいです。</li><li>円安（円の価値が下がること）の支えは残りやすい一方、ドル円162.98円の水準では海外資産を買う割高感と、将来円高になった際の円換算の目減りが焦点です。</li><li>日経平均（日本の代表的な株価指数）61,060.46円からの上値は企業の利益成長次第で、1月の米指標と日米会合が次の判断材料になりやすいです。</li></ul></div>
+<div class="nikkei"><span>日経平均</span><span class="v">61,060.46円</span>
+<span class="c">304.65円（+0.50%）</span>
+<span class="asof">2026-12-30 終値 <a class="src" href="https://www.bbntimes.com/financial/nikkei-225-closed-for-new-year-at-61-060-46-after-a-record-10-721-point-gain-in-2026-what-to-expect-when-tokyo-reopens" target="_blank" rel="noopener">出典 ↗</a></span></div></section>
+
+<section id="quotes"><h2>相場</h2><div class="quotes"><article class="quote"><div class="qhead"><span class="qlabel">ドル円</span><span class="qsymbol">USDJPY</span></div>
+<div class="qprice">162.98<span class="qcur">JPY</span></div>
+<div class="qchg up">+0.35%<span class="qasof">2026-12-30 時点</span></div><svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,52.0 18.6,37.7 37.1,33.2 55.7,33.4 74.3,23.1 92.9,40.6 111.4,33.8 130.0,37.3 148.6,36.7 167.1,33.1 185.7,29.6 204.3,9.5 222.9,9.5 241.4,18.5 260.0,4.0" fill="none" stroke="#0891b2" stroke-width="2"/></svg></article><article class="quote"><div class="qhead"><span class="qlabel">日本株（米上場ETF）</span><span class="qsymbol">EWJ</span></div>
+<div class="qprice">89.45<span class="qcur">USD</span></div>
+<div class="qchg down">-0.37%<span class="qasof">2026-12-31 時点</span></div><svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,31.2 18.6,30.0 37.1,38.6 55.7,52.0 74.3,47.9 92.9,18.8 111.4,16.2 130.0,8.2 148.6,8.0 167.1,4.3 185.7,4.0 204.3,7.6 222.9,6.1 241.4,4.9 260.0,8.1" fill="none" stroke="#0891b2" stroke-width="2"/></svg></article><article class="quote"><div class="qhead"><span class="qlabel">米国株 S&amp;P500</span><span class="qsymbol">SPY</span></div>
+<div class="qprice">723.41<span class="qcur">USD</span></div>
+<div class="qchg down">-0.85%<span class="qasof">2026-12-31 時点</span></div><svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,38.1 18.6,36.5 37.1,43.8 55.7,52.0 74.3,45.0 92.9,23.6 111.4,15.9 130.0,12.1 148.6,14.7 167.1,9.4 185.7,4.0 204.3,5.5 222.9,7.7 241.4,13.9 260.0,19.6" fill="none" stroke="#0891b2" stroke-width="2"/></svg></article><article class="quote"><div class="qhead"><span class="qlabel">全世界株</span><span class="qsymbol">VT</span></div>
+<div class="qprice">148.18<span class="qcur">USD</span></div>
+<div class="qchg down">-0.54%<span class="qasof">2026-12-31 時点</span></div><svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,33.5 18.6,32.8 37.1,41.6 55.7,52.0 74.3,44.6 92.9,21.3 111.4,20.1 130.0,13.7 148.6,16.7 167.1,10.2 185.7,4.0 204.3,6.6 222.9,9.2 241.4,15.6 260.0,20.4" fill="none" stroke="#0891b2" stroke-width="2"/></svg></article><article class="quote"><div class="qhead"><span class="qlabel">金</span><span class="qsymbol">GLD</span></div>
+<div class="qprice">326.88<span class="qcur">USD</span></div>
+<div class="qchg up">+1.44%<span class="qasof">2026-12-31 時点</span></div><svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,10.9 18.6,4.0 37.1,18.0 55.7,8.3 74.3,18.7 92.9,8.1 111.4,21.6 130.0,28.6 148.6,32.7 167.1,28.5 185.7,25.6 204.3,34.4 222.9,46.8 241.4,52.0 260.0,40.0" fill="none" stroke="#be3455" stroke-width="2"/></svg></article><article class="quote"><div class="qhead"><span class="qlabel">米国債券</span><span class="qsymbol">AGG</span></div>
+<div class="qprice">94.44<span class="qcur">USD</span></div>
+<div class="qchg down">-0.81%<span class="qasof">2026-12-31 時点</span></div><svg class="spark" viewBox="0 0 260 56" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.0,13.0 18.6,10.6 37.1,5.2 55.7,4.0 74.3,10.6 92.9,19.6 111.4,26.0 130.0,31.0 148.6,31.0 167.1,29.8 185.7,29.5 204.3,30.7 222.9,33.1 241.4,33.8 260.0,52.0" fill="none" stroke="#be3455" stroke-width="2"/></svg></article></div>
+<p class="note" style="margin-top:10px">価格は各ETF等の終値です。投資信託の基準価額とは異なります。</p></section>
+
+<section id="topics"><h2>政経トピック</h2><article class="topic"><div class="meta"><span class="cat">米国</span><span class="impact">影響度 <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span></div>
+<h3>米株が4日続落し、原油高と金利上昇が重荷に</h3><p>12月31日の米株式市場ではS&amp;P500が0.9％安で終え、主要指数は4日続落しました。新たな関税発表を受けた銅価格の急騰や、トランプ米大統領がイランへの軍事攻撃再開を検討しているとの報道による原油価格の急伸が、インフレ（物価が上がり続ける動き）への懸念を強めました。</p>
+<p class="effect"><b>株への効き方</b>　米金利が上がりやすい局面では、株の割高感が意識されて株価の重しになりやすいです。ドル買いも進みやすく、円安方向に振れやすい点が焦点です。</p><a class="src" href="https://newsdig.tbs.co.jp/articles/withbloomberg/3191554?display=1" target="_blank" rel="noopener">出典：TBS CROSS DIG with Bloomberg ↗</a></article><article class="topic"><div class="meta"><span class="cat">金利</span><span class="impact">影響度 <span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></span></div>
+<h3>日米とも12月に利上げし、追加利上げ観測が残る</h3><p>FRBは12月8〜9日のFOMCで政策金利を4.00〜4.25％へ引き上げ、日銀も12月17〜18日の会合で1.25％から1.50％へ引き上げました。市場では1月のFOMCでの0.25％の追加利上げを8割超の確率で織り込み、日銀についても2027年前半に2回の0.25％利上げが予想されています。</p>
+<p class="effect"><b>株への効き方</b>　金利上昇は企業の借り入れコストや株の評価に重しとなりやすいです。日米とも利上げ方向のため、円安が一方向に進むかは次の指標と会合が焦点です。</p><a class="src" href="https://note.com/fpojp/n/n06433b7db11d" target="_blank" rel="noopener">出典：note.com（FPO投資顧問） ↗</a></article><article class="topic"><div class="meta"><span class="cat">為替</span><span class="impact">影響度 <span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></div>
+<h3>ドル円は163円近辺で円安水準</h3><p>12月31日のニューヨーク市場ではドル円が162円94銭〜163円04銭となり、相場データでも162.98円と163円の節目に近づいています。前営業日終値の162円36銭〜46銭から、円安が進みました。</p>
+<p class="effect"><b>株への効き方</b>　円安は輸出企業の円換算の利益を押し上げやすい一方、輸入コストの上昇を通じて家計や企業の負担になりやすいです。海外資産を円で買う場面では、同じ金額で買える量が少なくなりやすい点も注意が必要です。</p><a class="src" href="https://finance.yahoo.co.jp/news/detail/c0a87e553c08d62ddd85992eec8226aa4049288e" target="_blank" rel="noopener">出典：Yahoo!ファイナンス ↗</a></article><article class="topic"><div class="meta"><span class="cat">日本株</span><span class="impact">影響度 <span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></div>
+<h3>日経平均は2026年最終取引で61,060.46円</h3><p>日経平均は2026年12月30日に前日比304.65円（0.50％）高の61,060.46円で終えました。2027年1月1日は休場で、次の取引は1月4日9時からとされています。</p>
+<p class="effect"><b>株への効き方</b>　その後に米株が下落したため、1月4日の東京市場は海外の株安や円相場の動きを映しやすいです。年末の上昇が続くかは、寄り付き後の買いが続くかが焦点です。</p><a class="src" href="https://www.bbntimes.com/financial/nikkei-225-closed-for-new-year-at-61-060-46-after-a-record-10-721-point-gain-in-2026-what-to-expect-when-tokyo-reopens" target="_blank" rel="noopener">出典：www.bbntimes.com ↗</a></article><article class="topic"><div class="meta"><span class="cat">日本株</span><span class="impact">影響度 <span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></div>
+<h3>2027年末の日経平均予想は66,000〜80,000円と幅が大きい</h3><p>金融機関7機関による2027年末の日経平均予想は、野村證券の66,000円から大和証券の80,000円まで1万4,000円の開きがあります。現在の61,060.46円より上を見る予想が並ぶ一方、前提次第で着地点の見方は大きく分かれています。</p>
+<p class="effect"><b>株への効き方</b>　企業の利益成長が続けば株価を支えやすいですが、予想の幅が大きい分、金利や米景気の変化で見直されやすいです。年末の数字だけに寄せず、途中の振れへの備えが焦点です。</p><a class="src" href="http://himari-invest.com/articles/2027-market-outlook-us-japan" target="_blank" rel="noopener">出典：ひまりの長期投資 ↗</a></article><article class="topic"><div class="meta"><span class="cat">金・債券</span><span class="impact">影響度 <span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></div>
+<h3>金は上昇、米国債券ETFは下落と守りの資産も分かれる</h3><p>相場データでは金（GLD）が前日比1.4431％高となる一方、米国債券（AGG）は0.8087％安、全世界株（VT）は0.537％安でした。株が下がる局面でも、債券価格が金利上昇で下がれば、守りの資産同士で動きが分かれやすいです。</p>
+<p class="effect"><b>株への効き方</b>　金利が上がる局面では債券だけに頼る分散が効きにくくなりやすく、現金も含めた配分が焦点です。金は株安時に買われやすい場面がありますが、価格変動自体は小さくない点に注意が必要です。</p></article></section>
+
+<section id="scenarios"><h2>予測</h2><div class="tabs"><button class="tab active" data-tab="short">短期（1〜4週間）</button><button class="tab" data-tab="mid">中期（1〜6か月）</button><button class="tab" data-tab="long">長期（1〜5年）</button></div><div class="horizon" data-horizon="short"><article class="scenario bull"><div class="shead"><span class="slabel">強気</span><span class="sprob">20%</span></div>
+<div class="bar"><span style="width:20%"></span></div>
+<h3>米指標が落ち着き、株安が一服</h3><p class="range">横ばいからやや上振れ圏</p><p>雇用統計やCPIでインフレ再加速が示されず、追加利上げへの警戒が和らげば、米株の反発に連れて日本株も買い戻されやすいです。円安水準が輸出関連の支えとして意識されやすい局面です。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　1月8日の米雇用統計と1月13日の米CPIが利上げ警戒を強めず、1月21〜22日の日銀会合と1月26〜27日のFOMCでも想定以上のタカ派姿勢（利上げに前向きな姿勢）が出ないこと。</p></article><article class="scenario base"><div class="shead"><span class="slabel">標準</span><span class="sprob">45%</span></div>
+<div class="bar"><span style="width:45%"></span></div>
+<h3>指標待ちで方向感が出にくい</h3><p class="range">横ばい圏で振れやすい</p><p>日米の追加利上げ観測が残るため、株価は指標や会合のたびに上下しやすいです。円安が下支えになる一方、米金利の高止まりが上値を抑えやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　米指標が極端な結果にならず、日銀とFRBの姿勢も市場の織り込みから大きく外れないこと。</p></article><article class="scenario bear"><div class="shead"><span class="slabel">弱気</span><span class="sprob">35%</span></div>
+<div class="bar"><span style="width:35%"></span></div>
+<h3>インフレ懸念で金利とドルが一段と上昇</h3><p class="range">やや下振れ圏</p><p>原油高や関税を背景に物価への警戒が強まれば、米金利上昇と米株安が日本株にも波及しやすいです。ドル円が163円の節目を意識する水準にあるため、円安の支えより金利の重しが勝ちやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　米雇用統計やCPIが強い結果となり、FOMCでの追加利上げ観測がさらに強まること。原油高が収まればこのシナリオは外れやすいです。</p></article></div><div class="horizon" data-horizon="mid" hidden><article class="scenario bull"><div class="shead"><span class="slabel">強気</span><span class="sprob">25%</span></div>
+<div class="bar"><span style="width:25%"></span></div>
+<h3>利上げの終わりが見え、利益成長が株価を支える</h3><p class="range">やや上振れ圏</p><p>2027年半ば頃までに日米の利上げが打ち止めに近づくとの見方が強まれば、金利の重しが和らぎやすいです。企業の利益成長が続けば、日本株の上値を試しやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　日銀の政策金利が2％前後、FRBが4％台半ば〜5％前後で打ち止めに近づく見方が広がり、米景気が大きく崩れないこと。</p></article><article class="scenario base"><div class="shead"><span class="slabel">標準</span><span class="sprob">50%</span></div>
+<div class="bar"><span style="width:50%"></span></div>
+<h3>利上げと利益成長が綱引き</h3><p class="range">横ばいから緩やかな上振れ圏</p><p>日銀は2027年前半に2回の0.25％利上げが予想され、FRBも2027年に少なくとも2回の0.25％利上げが見込まれています。金利の重しと企業の増益期待がぶつかり、株価は上下しながら推移しやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　利上げが予想の範囲で進み、企業業績が大きく崩れないこと。米国のデータセンター規制の具体化がAI関連投資を大きく冷やさないことも条件です。</p></article><article class="scenario bear"><div class="shead"><span class="slabel">弱気</span><span class="sprob">25%</span></div>
+<div class="bar"><span style="width:25%"></span></div>
+<h3>利上げ長期化と原油高が景気を圧迫</h3><p class="range">下振れ圏</p><p>インフレが収まらず日米の利上げが想定より長引けば、借り入れコストと株の評価の両面から逆風になりやすいです。関税や原油高が企業コストを押し上げれば、利益成長の前提も崩れやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　米CPIなどで物価の粘り強さが確認され、追加利上げ観測が市場の織り込みを超えて強まること。</p></article></div><div class="horizon" data-horizon="long" hidden><article class="scenario bull"><div class="shead"><span class="slabel">強気</span><span class="sprob">35%</span></div>
+<div class="bar"><span style="width:35%"></span></div>
+<h3>利益成長とAI投資が長期の株高を支える</h3><p class="range">上振れ圏（参考として2027年末予想は66,000〜80,000円）</p><p>2027年についてはEPS（1株当たり利益）成長並みの10％前後の株高が可能とみる見方があります。その後もAI投資と利益成長が続けば、長期では株価が上振れしやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　企業業績の成長が続き、日米の利上げが景気を大きく冷やさずに終わること。</p></article><article class="scenario base"><div class="shead"><span class="slabel">標準</span><span class="sprob">45%</span></div>
+<div class="bar"><span style="width:45%"></span></div>
+<h3>成長は続くが金利水準が上値を抑える</h3><p class="range">緩やかな上振れ圏</p><p>企業利益の成長が株価を支える一方、政策金利が以前より高い水準にとどまれば、株価の伸びは利益成長の範囲に収まりやすいです。円相場の振れも、輸出企業と海外資産の円換算の両方に影響しやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　景気が大きく崩れず、利上げが打ち止めになった後も物価が再加速しないこと。</p></article><article class="scenario bear"><div class="shead"><span class="slabel">弱気</span><span class="sprob">20%</span></div>
+<div class="bar"><span style="width:20%"></span></div>
+<h3>高金利と政策不透明感が長期の重しに</h3><p class="range">横ばいから下振れ圏</p><p>インフレが長引き高金利が続けば、企業の資金調達コストが重くなり、株価評価も抑えられやすいです。米国のデータセンター規制や自民党総裁選など、政策の行方が投資とマクロ政策を左右しやすいです。</p>
+<p class="trigger"><b>こうなったら／外れる条件</b>　物価の再加速で追加利上げが続き、企業業績の成長が止まること。政策変更がAI関連投資や国内需要を冷やすことも条件です。</p></article></div>
+<p class="note" style="margin-top:12px">確率は見通しの目安で、当たることを保証するものではありません。</p></section>
+
+<section id="analogues"><h2>過去の類似状況</h2>
+<p>今の局面（金利・為替・株価水準）と似た過去の局面をまとめました。その後どうなったかと、今への示唆を確認できます。</p>
+<button class="bigbtn" id="openAnalogues">過去の類似状況を見る</button></section>
+
+<section id="models"><h2>投資例</h2>
+<p class="note" style="margin-bottom:14px">配分の考え方を学ぶためのモデルです。特定の商品の購入を勧めるものではありません。</p>
+<div class="modeltabs"><button class="mtab" data-model="defensive">守り</button><button class="mtab active" data-model="standard">標準</button><button class="mtab" data-model="aggressive">攻め</button></div>
+<div class="amounttabs"><button class="atab" data-amount="30000">月3万円</button><button class="atab active" data-amount="50000">月5万円</button><button class="atab" data-amount="100000">月10万円</button></div>
+<div id="alloc"></div>
+<p class="note" style="margin-top:12px">全世界株には日本株や米国株も含まれます。債券や金も価格が下がることがあります。NISA等の制度や手数料・税金は、実際の商品で確認してください。</p></section>
+
+<section id="events"><h2>重要イベント</h2><div class="event"><div class="edate">01/04<span>09:00</span></div><div><h3>東京市場再開</h3><p>2026年12月30日の61,060.46円以来の取引で、米株安とドル円162.98円をどう映すかが焦点です。</p></div></div><div class="event"><div class="edate">01/08<span>22:30</span></div><div><h3>米雇用統計（2026年12月分）</h3><p>雇用が強いと利上げ観測が強まりやすく、弱いと金利低下と株の支えにつながりやすいです。</p></div></div><div class="event"><div class="edate">01/13<span>22:30</span></div><div><h3>米CPI（2026年12月分）</h3><p>物価の粘り強さが示されれば、FRBの追加利上げ観測が強まりやすいです。</p></div></div><div class="event"><div class="edate">01/22<span>時刻未定</span></div><div><h3>日銀金融政策決定会合</h3><p>会合は1月21〜22日で、政策金利1.50％からの追加利上げの有無と先行きの説明が焦点です。</p></div></div><div class="event"><div class="edate">01/28<span>04:00</span></div><div><h3>FOMC声明</h3><p>FOMCは1月26〜27日開催で、声明が米東部14:00なら日本時間1月28日4:00です。政策金利4.00〜4.25％からの追加利上げの有無が焦点です。</p></div></div></section>
+
+<section id="past"><h2>答え合わせ</h2><p class="note">過去レポートが2件以上たまると、予測と実際の相場の答え合わせを表示します。</p><div class="past"><span>2027-01-02</span><b>慎重寄り</b><span>日経平均 61,060.46円</span><p>慎重寄りが無難で、米株安と日米の利上げ（お金の借り賃の引き上げ）が続く間は株価が振れやすいです。</p></div></section>
+
+<section id="glossary"><h2>用語</h2><div class="term"><h3>日経平均</h3><p>日本の代表的な225社の株価をもとにした指数。日本株全体の温度計として使われます。</p></div><div class="term"><h3>利上げ</h3><p>中央銀行が政策金利（お金の借り賃の土台）を上げること。企業の借り入れコストが増え、株価の重しになりやすいです。</p></div><div class="term"><h3>円安・円高</h3><p>円の価値が下がるのが円安、上がるのが円高。円安は輸出企業に追い風になりやすい一方、海外資産を円で買うと割高になります。</p></div><div class="term"><h3>インフレ</h3><p>物価が上がり続ける動き。強すぎると中央銀行が利上げしやすくなります。</p></div><div class="term"><h3>分散投資</h3><p>値動きの違う資産に分けて持つこと。一つが下がっても全体の振れを小さくしやすくします。</p></div><div class="term"><h3>積立投資</h3><p>毎月同じ金額を買い続ける方法。高い時は少なく、安い時は多く買う形になり、買うタイミングの悩みを減らせます。</p></div><div class="term"><h3>ETF</h3><p>株式市場で売買できる投資信託。全世界株や債券など、まとまりに一度に投資できます。</p></div><div class="term"><h3>元本割れ</h3><p>投資した金額より価値が下がること。株式や債券、金はいずれも起こり得ます。</p></div></section>
+
+<section id="mypick"><h2>私ならこれをこう買う</h2>
+<p style="font-weight:700;font-size:16px">月5万円のうち4万円を分散して積み立て、1万円は現金で待つ</p>
+<article class="pick"><div class="phead"><h3>全世界株（例：VT＝Vanguard Total World Stock ETFのような全世界株ETF、または同種の低コスト投信）</h3><span class="pamount">月30,000円</span></div>
+<p><b>タイミング</b>　毎月15,000円ずつ2回に分けて買う。1月は1月8日の米雇用統計と1月13日の米CPIの前後で分ける。</p><p><b>理由</b>　米国だけでなく世界に分散でき、米株安の影響を一国に寄せすぎずに済みやすいためです。慎重な局面でも長期積立の中心は止めず、分割で高値づかみの振れをならしやすいです。</p></article><article class="pick"><div class="phead"><h3>日本株（例：EWJ＝iShares MSCI Japan ETFのような日本株ETF、または同種の低コスト投信）</h3><span class="pamount">月5,000円</span></div>
+<p><b>タイミング</b>　毎月1回、全世界株の1回目と同じ日に買う。</p><p><b>理由</b>　円安が輸出企業の支えになりやすい一方、日経平均の2027年末予想の幅が大きいため、金額は小さく抑えます。全世界株と重なる可能性もあるため、上乗せは控えめにします。</p></article><article class="pick"><div class="phead"><h3>米国債券（例：AGG＝iShares Core U.S. Aggregate Bond ETFのような米国債券ETF、または同種の低コスト投信）</h3><span class="pamount">月5,000円</span></div>
+<p><b>タイミング</b>　毎月1回、全世界株の2回目と同じ日に買う。</p><p><b>理由</b>　株と違う値動きを期待する分散先ですが、金利上昇局面では債券価格が下がりやすいため少額にします。相場データでもAGGは前日比0.8087％安でした。</p></article><article class="pick"><div class="phead"><h3>現金（待機資金）</h3><span class="pamount">月10,000円</span></div>
+<p><b>タイミング</b>　今月は買わずに残し、1月21〜22日の日銀会合と1月26〜27日のFOMCの結果を見てから、翌月以降の配分に回すか決める。</p><p><b>理由</b>　追加利上げ観測が強く株価が振れやすいため、現金比率を高めて次の買い場や家計の変化に備えます。</p></article>
+<p style="margin-top:14px"><b>やめる・見直す条件</b>　生活費や近い将来に使うお金が不足しそうな場合、または月5万円が家計を圧迫する場合は、積立額を減らすか止めて見直します。相場面では、米CPIや雇用統計でインフレ再加速が示され、FOMCの追加利上げ観測が一段と強まる場合は、現金10,000円の投入を急がず配分を見直します。</p>
+<p style="margin-top:8px">海外ETFや海外資産に連動する投信は、円高になると円換算の価値が目減りしやすいです。債券も金利上昇で価格が下がり、株も大きく振れるため、元本や利益は保証されません。実際の商品では手数料や税金、取引できるかどうかを確認してください。</p>
+<div class="disclaimer"><b>自己責任の明記</b>　これは筆者ならこうするという一例であり、購入を勧めるものではありません。買うかどうかは、見る人自身の判断と自己責任で決めてください。株式・債券・金・為替はいずれも価格が変動し、元本割れの可能性があります。利益や元本は保証されません。</div>
+</section>
+</main>
+
+<main id="analogueview" hidden>
+<section><h2>過去の類似状況</h2>
+<p class="note">過去と同じ値動きになるとは限りません。出発点の違いも含めて読んでください。</p>
+<article class="analogue"><div class="meta"><span class="cat">1989年</span></div>
+<h3>1年に3回の利上げと年末の史上最高値</h3>
+<p><b>今と似ている点</b>　日銀が1年に3回利上げした点が似ており、足元は1989年以来37年ぶりのペースとされています。年末に日経平均が史上最高値をつけるほど株価が上がっていた点も、高値圏で上値をうかがう今の慎重さと重なります。</p>
+<p><b>その後どうなったか</b>　日経平均は年末値どうしでその年+29.0%となり、年末に38,915.87円の史上最高値をつけました。翌年の日経平均は-39%と大きく崩れました。</p>
+<p><b>今への示唆</b>　利上げが続く高値圏では、年末までの上昇が翌年の安全を保証しません。追加利上げの行方と業績の裏付けを分けて確認し、過去と同じ崩れ方になるとは決めつけないことが大切です。</p><a class="src" href="https://note.com/noble_nomad2030/n/nf7f048ed44ab" target="_blank" rel="noopener">出典：note.com ↗</a></article><article class="analogue"><div class="meta"><span class="cat">1990年12月～2016年8月</span></div>
+<h3>米利上げ時期に日経平均が上昇しやすかった局面</h3>
+<p><b>今と似ている点</b>　米国の利上げが円安を通じて日本株を支えるのか、それとも米株安を通じて重しになるのかが問われる点が今と似ています。米利上げは円安につながりやすい一方、米国株や世界の株式には悪材料になり得る点も共通します。</p>
+<p><b>その後どうなったか</b>　1990年12月から2016年8月までの推移では、米利上げが行われる時に日経平均は上昇していることが多く、米利下げの時には下がっていることが多いとされています。米景気の好調と円安が、日本株を支える経路として挙げられています。</p>
+<p><b>今への示唆</b>　米利上げそのものより、米景気が好調かどうかと円安が進むかどうかで日本株への効き方は変わり得ます。今も米株安が続く場合は、円安の支えだけで安心しないことが大切です。</p><a class="src" href="https://member.rakuten-sec.co.jp/web/market/opinion/stock/kubota/0630.html" target="_blank" rel="noopener">出典：member.rakuten-sec.co.jp ↗</a></article><article class="analogue"><div class="meta"><span class="cat">2003年～2006年</span></div>
+<h3>金利と株価がともに大きく上がった局面</h3>
+<p><b>今と似ている点</b>　金利上昇局面で株価がどう動くかが問われた点が今と似ています。中東情勢の緊迫化が先行き不透明感を強めていた点も、原油高や地政学リスクが意識される今と重なります。</p>
+<p><b>その後どうなったか</b>　2003年から2006年にかけて、約3年に渡り金利と株価がともに大きく上がりました。日経平均は2003年4月に7,600円台とバブル崩壊後の最安値を記録していました。</p>
+<p><b>今への示唆</b>　当時は最安値を記録した局面であり、株価の出発点は今と異なります。金利上昇だけで株安と決めつけず、企業業績の動向も併せて確認することが大切です。</p><a class="src" href="https://www.smtam.jp/report_column/pdf/cat_07/HPVol.393_20260522k.pdf" target="_blank" rel="noopener">出典：www.smtam.jp ↗</a></article><article class="analogue"><div class="meta"><span class="cat">2024年7月</span></div>
+<h3>日銀利上げ当日の株高の後に急落した局面</h3>
+<p><b>今と似ている点</b>　日銀が利上げし、ドル円と日経平均の反応が注目された点が今と似ています。今も日米の利上げが続き、円安水準から円高へ振れるかどうかが焦点になっています。</p>
+<p><b>その後どうなったか</b>　2024年7月31日の利上げ当日は、日経平均が+1.49%となり、ドル円は153.72円から150.38円へ円高に振れました。しかし3営業日後には、日経平均が約2割安となりました。</p>
+<p><b>今への示唆</b>　利上げ当日の株高や円の動きだけで方向を決めず、その後の振れにも備える必要があります。過去と同じ急落になるとは限らないため、短期の値動きへの追随は慎重にしたいところです。</p><a class="src" href="https://note.com/noble_nomad2030/n/nd8bc40ce8645" target="_blank" rel="noopener">出典：note.com ↗</a></article>
+<button class="bigbtn" id="closeAnalogues">レポートに戻る</button></section>
+</main>
+
+<footer>Trader's Brief は情報提供を目的としたもので、投資助言ではありません。掲載内容は公開情報と相場データをもとに毎日更新しますが、正確性や将来の値動きを保証するものではありません。最終更新 2027/01/02 15:16 JST。</footer>
+
+<nav class="bottomnav" aria-label="項目ナビ"><button class="navitem" data-target="conclusion">結論</button><button class="navitem" data-target="quotes">相場</button><button class="navitem" data-target="topics">トピック</button><button class="navitem" data-target="scenarios">予測</button><button class="navitem" data-target="analogues">類似状況</button><button class="navitem" data-target="models">投資例</button><button class="navitem" data-target="events">イベント</button><button class="navitem" data-target="past">答え合わせ</button><button class="navitem" data-target="glossary">用語</button><button class="navitem" data-target="mypick">私なら</button></nav>
+<script>
+var MODELS = {"defensive": [["全世界株", 40], ["日本株", 10], ["債券", 30], ["金", 10], ["現金", 10]], "standard": [["全世界株", 60], ["日本株", 10], ["債券", 15], ["金", 5], ["現金", 10]], "aggressive": [["全世界株", 70], ["日本株", 15], ["債券", 0], ["金", 5], ["現金", 10]]};
+var curModel = "standard", curAmount = 50000;
+function renderAlloc() {
+  var rows = MODELS[curModel].map(function(r) {
+    var amt = Math.round(curAmount * r[1] / 100);
+    return '<div class="allocrow"><span>' + r[0] + '</span><div class="allocbar"><span style="width:' + r[1] + '%"></span></div>' +
+      '<span class="allocamt">' + r[1] + '% / ' + amt.toLocaleString("ja-JP") + '円</span></div>';
+  }).join("");
+  document.getElementById("alloc").innerHTML = rows;
+}
+document.querySelectorAll(".mtab").forEach(function(b) { b.addEventListener("click", function() {
+  document.querySelectorAll(".mtab").forEach(function(x) { x.classList.remove("active"); });
+  b.classList.add("active"); curModel = b.dataset.model; renderAlloc();
+}); });
+document.querySelectorAll(".atab").forEach(function(b) { b.addEventListener("click", function() {
+  document.querySelectorAll(".atab").forEach(function(x) { x.classList.remove("active"); });
+  b.classList.add("active"); curAmount = parseInt(b.dataset.amount, 10); renderAlloc();
+}); });
+renderAlloc();
+
+document.querySelectorAll(".tab").forEach(function(b) { b.addEventListener("click", function() {
+  document.querySelectorAll(".tab").forEach(function(x) { x.classList.remove("active"); });
+  b.classList.add("active");
+  document.querySelectorAll(".horizon").forEach(function(h) { h.hidden = h.dataset.horizon !== b.dataset.tab; });
+}); });
+
+var mainView = document.getElementById("mainview"), anaView = document.getElementById("analogueview");
+function showAnalogues() { mainView.hidden = true; anaView.hidden = false; window.scrollTo(0, 0); setActive("analogues"); }
+function showMain(target) {
+  anaView.hidden = true; mainView.hidden = false;
+  if (target) { var el = document.getElementById(target); if (el) el.scrollIntoView({behavior: "smooth"}); setActive(target); }
+}
+document.getElementById("openAnalogues").addEventListener("click", showAnalogues);
+document.getElementById("closeAnalogues").addEventListener("click", function() { showMain("analogues"); });
+
+function setActive(id) {
+  document.querySelectorAll(".navitem").forEach(function(n) { n.classList.toggle("active", n.dataset.target === id); });
+}
+document.querySelectorAll(".navitem").forEach(function(n) { n.addEventListener("click", function() {
+  if (n.dataset.target === "analogues") { showAnalogues(); } else { showMain(n.dataset.target); }
+}); });
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting && !mainView.hidden) setActive(e.target.id); });
+}, {rootMargin: "-30% 0px -60% 0px"});
+document.querySelectorAll("#mainview section").forEach(function(s) { observer.observe(s); });
+setActive("conclusion");
+</script>
+</body>
+</html>
